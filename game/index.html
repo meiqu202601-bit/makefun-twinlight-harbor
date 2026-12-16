@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172945">
+    <title>Twinlight Harbor</title>
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body>
+    <main id="app" class="app">
+      <section id="menu-screen" class="screen menu-screen" aria-labelledby="game-title">
+        <div class="menu-art" aria-hidden="true">
+          <canvas id="menu-canvas" width="1000" height="560"></canvas>
+        </div>
+        <div class="menu-shade"></div>
+        <div class="menu-content">
+          <div class="brand-mark" aria-hidden="true"><span></span><i></i></div>
+          <p class="eyebrow">A LITTLE HARBOR MYSTERY</p>
+          <h1 id="game-title">Twinlight <em>Harbor</em></h1>
+          <p class="menu-copy">Two quiet moments. A few curious differences.<br>Can you find them all?</p>
+          <div class="level-picker">
+            <div class="section-label"><span>CHOOSE YOUR HARBOR</span><span class="label-line"></span></div>
+            <div id="level-cards" class="level-cards">
+              <button class="level-card selected" data-level="0" aria-label="Select Harbor at Dawn">
+                <span class="card-art"><canvas id="thumbnail-0" width="1000" height="560" aria-hidden="true"></canvas></span>
+                <span class="card-meta"><strong>Harbor at Dawn</strong><small>8 differences <span>·</span> 04:00</small></span>
+                <span class="card-check" aria-hidden="true">✓</span>
+              </button>
+              <button class="level-card" data-level="1" aria-label="Select Forest Camp at Dusk">
+                <span class="card-art"><canvas id="thumbnail-1" width="1000" height="560" aria-hidden="true"></canvas></span>
+                <span class="card-meta"><strong>Forest Camp at Dusk</strong><small>9 differences <span>·</span> 04:30</small></span>
+                <span class="card-check" aria-hidden="true">✓</span>
+              </button>
+              <button class="level-card" data-level="2" aria-label="Select Night Market">
+                <span class="card-art"><canvas id="thumbnail-2" width="1000" height="560" aria-hidden="true"></canvas></span>
+                <span class="card-meta"><strong>Night Market</strong><small>10 differences <span>·</span> 05:00</small></span>
+                <span class="card-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+          </div>
+          <p id="campaign-finish" class="campaign-finish" hidden>You finished all three scenes <span aria-hidden="true">✦</span></p>
+          <div class="menu-bottom">
+            <button id="play-button" class="primary-button"><span>Set sail</span><b aria-hidden="true">→</b></button>
+            <p class="how-to"><span class="mouse-icon" aria-hidden="true"></span> Find the differences in either picture <span class="dot-sep">·</span> <kbd>H</kbd> Hint</p>
+          </div>
+        </div>
+        <div class="menu-footer"><span>✦</span> TAKE YOUR TIME, THE TIDE IS IN NO HURRY <span>✦</span></div>
+      </section>
+
+      <section id="game-screen" class="screen game-screen" hidden>
+        <header class="topbar">
+          <button id="home-button" class="brand-button" aria-label="Return to menu">
+            <span class="mini-mark" aria-hidden="true"><i></i></span>
+            <span class="brand-name">Twinlight <em>Harbor</em></span>
+          </button>
+          <div class="level-title"><span class="level-kicker">NOW EXPLORING</span><strong id="level-name">Harbor at Dawn</strong></div>
+          <div class="progress-readout" aria-live="polite">
+            <span class="progress-count">Found <b id="found-count">0</b> of <span id="total-count">8</span></span>
+            <span class="count-separator" aria-hidden="true">-</span>
+            <span class="progress-remain" id="remaining-count">8 remain</span>
+          </div>
+          <div class="top-stats">
+            <div class="stat timer-stat"><span class="stat-icon">◷</span><span><small>TIME</small><strong id="timer">04:00</strong></span></div>
+            <div class="stat score-stat"><span class="stat-icon">✧</span><span><small>SCORE</small><strong id="score">1,000</strong></span></div>
+          </div>
+          <div class="top-actions">
+            <button id="hint-button" class="tool-button hint-button"><span class="bulb-icon" aria-hidden="true">✧</span><span>Hint <b id="hint-count">3</b></span></button>
+            <button id="restart-button" class="icon-button" aria-label="Restart level" title="Restart (R)"><span aria-hidden="true">↻</span></button>
+            <button id="menu-button" class="icon-button" aria-label="Return to menu" title="Menu (Esc)"><span aria-hidden="true">⌂</span></button>
+            <button id="mute-button" class="icon-button sound-button" aria-label="Mute sound" title="Mute (M)"><span id="mute-icon" aria-hidden="true">♫</span></button>
+          </div>
+        </header>
+        <div class="game-main">
+          <div class="board-heading">
+            <div class="board-label"><span class="tiny-sun" aria-hidden="true">✦</span><span>LOOK CLOSELY</span></div>
+            <div id="progress-dots" class="progress-dots" aria-label="0 of 8 differences found"></div>
+            <div class="board-note"><span class="pulse-dot"></span> A difference can be in either picture</div>
+          </div>
+          <div class="picture-row">
+            <article class="picture-card" id="left-card">
+              <div class="picture-topline"><span><i class="picture-index">01</i> THE FIRST MOMENT</span><span class="picture-mark">✦</span></div>
+              <div class="canvas-frame"><canvas id="left-picture" width="1000" height="560" aria-label="First harbor picture"></canvas><div class="x-flash" aria-hidden="true">×</div></div>
+              <div class="picture-caption"><span>Take it all in...</span><span class="picture-caption-right">HARBOR AT DAWN</span></div>
+            </article>
+            <article class="picture-card" id="right-card">
+              <div class="picture-topline"><span><i class="picture-index">02</i> THE SECOND MOMENT</span><span class="picture-mark">✦</span></div>
+              <div class="canvas-frame"><canvas id="right-picture" width="1000" height="560" aria-label="Second harbor picture"></canvas><div class="x-flash" aria-hidden="true">×</div></div>
+              <div class="picture-caption"><span>Something feels different.</span><span class="picture-caption-right">HARBOR AT DAWN</span></div>
+            </article>
+          </div>
+          <div class="game-footnote"><span class="footnote-rule"></span><span>Little details make a big difference</span><span class="footnote-rule"></span></div>
+        </div>
+        <div id="completion-overlay" class="overlay" hidden>
+          <div class="completion-card" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+            <div class="complete-spark" aria-hidden="true">✦</div>
+            <p class="eyebrow">THE HARBOR IS YOURS</p>
+            <h2 id="complete-title">Well <em>spotted.</em></h2>
+            <p class="complete-copy">Every little mystery, brought into the light.</p>
+            <div id="star-rating" class="star-rating" aria-label="3 stars">★ <span>★</span> ★</div>
+            <div class="result-stats">
+              <div><small>FINAL SCORE</small><strong id="final-score">1,000</strong></div>
+              <div><small>TIME LEFT</small><strong id="final-time">04:00</strong></div>
+              <div><small>WRONG TURNS</small><strong id="final-mistakes">0</strong></div>
+            </div>
+            <p id="score-breakdown" class="score-breakdown">Perfect little voyage · +0 time bonus</p>
+            <div class="completion-actions">
+              <button id="replay-button" class="secondary-button">Play again</button>
+              <button id="next-button" class="primary-button next-button"><span id="next-button-label">Next level</span><b aria-hidden="true">→</b></button>
+            </div>
+            <button id="completion-menu-button" class="text-button">Back to the harbor map</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
